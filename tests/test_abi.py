@@ -46,6 +46,11 @@ class SelectorTest(unittest.TestCase):
         records = extract_selectors(abi)
         self.assertEqual([record['name'] for record in records], ['pause'])
 
+    def test_skips_malformed_entries(self):
+        abi = [None, {'type': 'function', 'name': 'pause', 'inputs': []}]
+        records = extract_selectors(abi)
+        self.assertEqual([record['name'] for record in records], ['pause'])
+
 
 class EventTest(unittest.TestCase):
     def test_transfer_event_topic(self):
